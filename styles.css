@@ -1,0 +1,253 @@
+/* ==========================================================================
+   VARIABLES DE COLOR Y TIPOGRAFÍA
+   Definimos la paleta en :root para mantener coherencia en toda la página
+   ========================================================================== */
+:root {
+  --fondo-oscuro: #1c1917;      /* Gris carbón para el fondo general */
+  --fondo-tarjeta: #292524;     /* Gris cálido para las secciones */
+  --texto-principal: #f5f5f4;   /* Blanco hueso para lectura cómoda */
+  --texto-secundario: #d6d3d1;  /* Gris claro para subtítulos y pies de foto */
+  --acento-brasa: #c2410c;      /* Naranja terracota / brasa para botones y bordes */
+  --acento-hover: #9a3412;      /* Tono más oscuro al pasar el mouse */
+  --acento-dorado: #f59e0b;     /* Amarillo cálido para enlaces y destacados */
+  --borde-suave: #44403c;       /* Color de líneas y bordes de inputs */
+}
+
+/* ==========================================================================
+   SELECTORES DE ETIQUETA (Requisito obligatorio de CSS)
+   ========================================================================== */
+
+/* Ajusta el modelo de caja para que padding y border no agranden los elementos */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  background-color: var(--fondo-oscuro);
+  color: var(--texto-principal);
+  margin: 0;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  color: var(--acento-dorado);
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.5rem;
+  color: var(--acento-dorado);
+  border-bottom: 2px solid var(--acento-brasa);
+  padding-bottom: 6px;
+  margin-top: 0;
+}
+
+h3 {
+  font-size: 1.15rem;
+  margin-top: 20px;
+}
+
+a {
+  color: var(--acento-dorado);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--texto-principal);
+}
+
+footer {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--texto-secundario);
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid var(--borde-suave);
+}
+
+/* ==========================================================================
+   SELECTORES DE CLASE (Requisito obligatorio de CSS)
+   ========================================================================== */
+
+/* Contenido principal centrado y con ancho máximo (requisito obligatorio) */
+.container {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto; /* Centra horizontalmente el contenedor */
+}
+
+.subtitulo {
+  color: var(--texto-secundario);
+  margin-top: 0;
+}
+
+.acceso-rapido {
+  margin-top: 12px;
+}
+
+/* Estilo tipo tarjeta para cada <section> usando margin, padding y border */
+.card {
+  background-color: var(--fondo-tarjeta);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 24px;
+  margin-bottom: 24px;
+}
+
+/* Estilos para la figura y la imagen */
+.imagen-destacada {
+  margin: 18px 0;
+  text-align: center;
+}
+
+.imagen-destacada img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: cover; /* Recorta la foto prolijamente sin deformarla */
+  border-radius: 8px;
+  border: 2px solid var(--borde-suave);
+}
+
+.imagen-destacada figcaption {
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--texto-secundario);
+  margin-top: 6px;
+}
+
+.lista-consejos {
+  padding-left: 20px;
+  margin-bottom: 18px;
+}
+
+.lista-consejos li {
+  margin-bottom: 6px;
+}
+
+/* Estilos para los campos del formulario */
+.campo {
+  margin-bottom: 16px;
+}
+
+.campo label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.campo input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  color: var(--texto-principal);
+  background-color: var(--fondo-oscuro);
+  border: 1px solid var(--borde-suave);
+  border-radius: 6px;
+}
+
+/* Grupo de checkboxes de extras */
+.grupo-extras {
+  border: 1px solid var(--borde-suave);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 20px;
+}
+
+.grupo-extras legend {
+  font-weight: bold;
+  color: var(--acento-dorado);
+  padding: 0 6px;
+}
+
+.opcion-extra {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+.opcion-extra input[type="checkbox"] {
+  margin-right: 8px;
+}
+
+/* Estilos de los botones */
+.botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background-color: var(--acento-brasa);
+  color: var(--texto-principal);
+}
+
+.btn-primary:hover {
+  background-color: var(--acento-hover);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--texto-secundario);
+  border: 1px solid var(--borde-suave);
+}
+
+.btn-secondary:hover {
+  background-color: var(--borde-suave);
+  color: var(--texto-principal);
+}
+
+/* ==========================================================================
+   SELECTORES DE ID Y CLASES PARA RESULTADOS (Requisitos obligatorios)
+   ========================================================================== */
+
+/* Selector de ID (#output) para el recuadro donde JavaScript escribe el resultado */
+#output {
+  margin-top: 24px;
+  padding: 20px;
+  background-color: var(--fondo-oscuro);
+  border: 2px solid var(--acento-dorado);
+  border-radius: 8px;
+}
+
+#output hr {
+  border: none;
+  border-top: 1px solid var(--borde-suave);
+  margin: 14px 0;
+}
+
+/* Clases aplicadas dinámicamente mediante operador ternario en JavaScript */
+.evento-grande {
+  color: #fb923c; /* Naranja brillante para eventos grandes */
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.evento-chico {
+  color: #86efac; /* Verde suave para juntadas chicas */
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* Clase obligatoria para ocultar el resultado hasta que el usuario calcule */
+.hide {
+  display: none;
+}

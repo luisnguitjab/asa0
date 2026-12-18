@@ -1,0 +1,191 @@
+<!-- Declaración obligatoria que indica al navegador que usamos HTML5 -->
+<!DOCTYPE html>
+<!-- Elemento raíz del documento; lang="es" indica que el contenido está en español -->
+<html lang="es">
+  <head>
+    <!-- Codificación UTF-8 para que se vean bien las tildes y la letra ñ -->
+    <meta charset="UTF-8" />
+    <!-- Configuración para que la página se adapte correctamente a celulares y pantallas chicas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Título que aparece en la pestaña del navegador -->
+    <title>Asadómetro | Calculadora de Asado</title>
+    <!-- Vinculación con la hoja de estilos externa (requisito obligatorio de CSS) -->
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+
+  <body>
+    <!-- Contenedor principal para centrar el contenido y darle un ancho máximo -->
+    <div class="container">
+      <!-- Encabezado principal de la página -->
+      <header>
+        <!-- Título principal obligatorio (h1) -->
+        <h1>Asadómetro</h1>
+        <p class="subtitulo">
+          Calculá cuánta carne comprar y cuánto dinero aporta cada persona sin quedarte corto.
+        </p>
+        <!-- Requisito opcional HTML (1/4): Enlace que abre en la MISMA pestaña (ancla interna) -->
+        <p class="acceso-rapido">
+          <a href="#seccion-calculadora">Ir directo a la calculadora</a>
+        </p>
+      </header>
+
+      <!-- Contenido principal del sitio -->
+      <main>
+        <!-- SECCIÓN 1 (obligatoria: al menos dos <section> con <h2> y <p>) -->
+        <section id="seccion-guia" class="card">
+          <h2>¿Cómo se calcula un buen asado?</h2>
+          <p>
+            Organizar un asado para amigos o familia suele generar la misma duda:
+            ¿cuánto compro? Como regla general, se calcula <strong>0.50 kg de carne por adulto</strong>
+            y <strong>0.25 kg por niño</strong>, sumando luego los extras tradicionales.
+          </p>
+
+          <!-- Requisito opcional HTML (2/4): <figure> con <img> (src y alt) y <figcaption> -->
+          <!-- NOTA: Guardá una foto llamada "asado.jpg" en la misma carpeta o pegá una URL válida en src -->
+          <figure class="imagen-destacada">
+            <img
+              src="./asado.jpg"
+              alt="Parrilla encendida con cortes de carne vacuna y chorizos asándose a las brasas"
+            />
+            <figcaption>
+              Un buen fuego y las cantidades justas son la clave del éxito.
+            </figcaption>
+          </figure>
+
+          <!-- Requisito opcional HTML (3/4): Lista desordenada <ul> con al menos 3 ítems -->
+          <h3>Consejos rápidos antes de prender el fuego</h3>
+          <ul class="lista-consejos">
+            <li>Calculá aproximadamente 1 kg de carbón o leña por cada kilo de carne.</li>
+            <li>Sacá la carne de la heladera 30 minutos antes para que tome temperatura ambiente.</li>
+            <li>Usá sal parrillera (entrefina) justo antes de apoyar los cortes en la parrilla.</li>
+          </ul>
+
+          <!-- Requisito opcional HTML (1/4 - segunda parte): Enlace en PESTAÑA NUEVA (target="_blank") -->
+          <p>
+            ¿Querés conocer más sobre los cortes tradicionales? Podés consultar esta
+            <a
+              href="https://es.wikipedia.org/wiki/Asado"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              guía sobre el asado argentino
+            </a>.
+          </p>
+        </section>
+
+        <!-- SECCIÓN 2 (obligatoria): Contiene el formulario interactivo -->
+        <section id="seccion-calculadora" class="card">
+          <h2>Calculadora de compras y gastos</h2>
+          <p>
+            Completá los datos de tu juntada y seleccioná los extras que quieras incluir.
+            El sistema te mostrará los kilos de carne, el total estimado y cuánto paga cada adulto.
+          </p>
+
+          <!-- Formulario obligatorio con campos, labels asociados, required y botones -->
+          <form id="asado-form">
+            <!-- Campo 1: Cantidad de adultos (obligatorio con required) -->
+            <div class="campo">
+              <!-- El atributo "for" coincide con el "id" del input para asociarlos -->
+              <label for="adultos">Cantidad de adultos (obligatorio):</label>
+              <input
+                type="number"
+                id="adultos"
+                name="adultos"
+                min="1"
+                placeholder="Ej: 6"
+                required
+              />
+            </div>
+
+            <!-- Campo 2: Cantidad de niños (opcional, arranca en 0) -->
+            <div class="campo">
+              <label for="ninos">Cantidad de niños:</label>
+              <input
+                type="number"
+                id="ninos"
+                name="ninos"
+                min="0"
+                value="0"
+                placeholder="Ej: 2"
+              />
+            </div>
+
+            <!-- Campo 3: Precio por kilo de carne (obligatorio con required) -->
+            <div class="campo">
+              <label for="precio-kilo">Precio promedio por kg de carne en $ (obligatorio):</label>
+              <input
+                type="number"
+                id="precio-kilo"
+                name="precio-kilo"
+                min="1"
+                step="0.01"
+                placeholder="Ej: 12000"
+                required
+              />
+            </div>
+
+            <!-- Requisito opcional HTML (4/4): Grupo de checkboxes con sus <label> -->
+            <!-- Cada checkbox guarda su precio estimado en el atributo "value" para que JS los sume -->
+            <fieldset class="grupo-extras">
+              <legend>Extras opcionales (seleccioná los que vas a comprar)</legend>
+
+              <label class="opcion-extra">
+                <input type="checkbox" class="extra-checkbox" value="6000" />
+                Chorizos y morcillas ($6.000)
+              </label>
+
+              <label class="opcion-extra">
+                <input type="checkbox" class="extra-checkbox" value="3500" />
+                Carbón o leña ($3.500)
+              </label>
+
+              <label class="opcion-extra">
+                <input type="checkbox" class="extra-checkbox" value="4000" />
+                Ensalada y pan ($4.000)
+              </label>
+
+              <label class="opcion-extra">
+                <input type="checkbox" class="extra-checkbox" value="9500" />
+                Bebidas y hielo ($9.500)
+              </label>
+            </fieldset>
+
+            <!-- Botones de acción: Calcular (submit) y Limpiar (button) -->
+            <div class="botones">
+              <!-- type="submit" dispara el evento "submit" del formulario -->
+              <button type="submit" id="btn-calcular" class="btn btn-primary">
+                Calcular Asado
+              </button>
+              <!-- type="button" evita que este botón envíe el formulario -->
+              <button type="button" id="btn-limpiar" class="btn btn-secondary">
+                Limpiar
+              </button>
+            </div>
+          </form>
+
+          <!-- Contenedor de resultados: arranca oculto gracias a la clase "hide" -->
+          <!-- JavaScript insertará aquí el HTML con el cálculo y quitará la clase "hide" -->
+          <div id="output" class="output hide"></div>
+        </section>
+      </main>
+
+      <!-- Pie de página obligatorio con un párrafo <p> y un enlace <a> -->
+      <footer>
+        <p>Proyecto Final de Práctica Profesionalizante I — Desarrollado por Luis Carrillo.</p>
+        <p>
+          Ver código en
+          <a
+            href="https://github.com/luisnguitjab/asa0.git"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Mi repositorio de GitHub
+          </a>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Vinculación del archivo JavaScript AL FINAL del body para asegurar que el HTML ya cargó -->
+    <script src="./script.js"></script>
+  </body>
+</html>
